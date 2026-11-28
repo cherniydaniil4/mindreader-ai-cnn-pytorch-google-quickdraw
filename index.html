@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b10"><meta name="description" content="MindReader AI — нарисуй скетч, а нейросеть угадает его прямо в браузере.">
+  <title>MindReader AI — угадай мой рисунок</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="src/style.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar topbar"><div class="container-xl"><a class="brand" href="#"><span class="brand-mark">✳</span> mindreader<span class="brand-ai">AI</span></a><div class="nav-note"><span class="live-dot"></span> Локально в браузере</div></div></nav>
+  <main class="container-xl py-4 py-lg-5">
+    <header class="hero text-center"><div class="eyebrow"><span>✦</span> МАШИННОЕ ЗРЕНИЕ, НО С ИСКРОЙ</div><h1>Что ты <span class="gradient-text">нарисуешь?</span></h1><p>Набросай что-нибудь — нейросеть попробует прочитать твои мысли.</p></header>
+    <div class="row g-4 justify-content-center app-grid">
+      <section class="col-lg-7"><div class="panel canvas-panel"><div class="panel-heading"><div><span class="step">01</span><span class="panel-title">Твоя картина</span></div><div class="canvas-tools"><span class="hint-desktop">Нарисуй одним пальцем или мышкой</span><button class="icon-button" id="undoBtn" title="Отменить штрих" aria-label="Отменить штрих">↶</button><button class="icon-button" id="clearBtn" title="Очистить холст" aria-label="Очистить холст">⌫</button></div></div><div class="canvas-wrap"><canvas id="drawCanvas" aria-label="Область для рисования"></canvas><div id="canvasHint" class="canvas-hint"><span>✎</span><b>Начни рисовать здесь</b><small>Кот, луна или что угодно из 15 классов</small></div></div><div class="canvas-footer"><span><i class="sparkle">✦</i> Подсказка: простые формы работают лучше</span><button class="btn btn-accent" id="surpriseBtn">Я закончил <span>↗</span></button></div></div></section>
+      <section class="col-lg-5"><div class="panel result-panel"><div class="panel-heading"><div><span class="step">02</span><span class="panel-title">Мы думаем, это...</span></div><span class="thinking" id="thinking"><i></i> СЛУШАЕМ ЛИНИИ</span></div><div class="result-main" id="resultMain"><div class="result-emoji" id="resultEmoji">✨</div><div class="result-copy"><span class="result-label" id="resultLabel">Твой ход</span><span class="result-sub" id="resultSub">Пока чистый лист</span></div><div class="confidence" id="confidence">—</div></div><div class="divider"></div><div class="top-title">ТОП-3 ВЕРСИИ <span>·</span> <span id="modelStatus">ЗАПУСК МОДЕЛИ</span></div><div id="predictions" class="predictions"><div class="empty-predictions">Добавь пару линий, и мы начнём угадывать <span>↓</span></div></div><div class="model-note"><span class="browser-icon">◉</span><span id="runtimeNote">Проверяем готовность модели…</span></div></div><div class="mini-card"><div class="mini-icon">🔒</div><div><b>Твои наброски остаются у тебя</b><span>Распознавание работает на устройстве, рисунки никуда не отправляются.</span></div></div></section>
+    </div>
+    <footer class="footer"><span>СОБРАНО С ЛЮБОПЫТСТВОМ <span>✳</span></span><span>15 категорий · <a href="https://colab.research.google.com/github/cherniydaniil4/mindreader-ai-cnn-pytorch-google-quickdraw/blob/main/notebooks/MindReader_AI_Colab.ipynb" target="_blank" rel="noreferrer">ОБУЧИТЬ В COLAB ↗</a> · без API</span></footer>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script><script src="src/app.js"></script>
+</body></html>

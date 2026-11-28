@@ -1,0 +1,7 @@
+__pycache__/
+.ipynb_checkpoints/
+*.py[cod]
+data/
+public/models/*.pth
+public/models/*.onnx
+public/models/metrics.json

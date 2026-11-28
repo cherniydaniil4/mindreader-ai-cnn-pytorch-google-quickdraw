@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: mindreader-ai
+    runtime: static
+    branch: main
+    buildCommand: mkdir -p dist && cp index.html collect-heart.html dist/ && cp -r src public dist/
+    staticPublishPath: dist

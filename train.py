@@ -114,6 +114,7 @@ def export_onnx(model, path):
             model, torch.zeros(1, 1, 28, 28), path,
             input_names=['image'], output_names=['logits'],
             dynamic_axes={'image': {0: 'batch'}, 'logits': {0: 'batch'}}, opset_version=17,
+            dynamo=False, external_data=False,
         )
     except ModuleNotFoundError as exc:
         if exc.name == 'onnxscript':

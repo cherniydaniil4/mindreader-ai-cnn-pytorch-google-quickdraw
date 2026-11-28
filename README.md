@@ -8,7 +8,7 @@ Cat, dog, heart, flower, butterfly, star, moon, car, house, tree, apple, fish, u
 ## Train in Colab
 1. Open [`notebooks/MindReader_AI_Colab.ipynb`](notebooks/MindReader_AI_Colab.ipynb) in Google Colab.
 2. In **Runtime → Change runtime type**, select an available GPU if Colab offers one. Free GPU availability varies.
-3. Open the [heart data collector](https://cherniydaniil4.github.io/mindreader-ai-cnn-pytorch-google-quickdraw/collect-heart.html), collect and download varied examples (500+ recommended), then upload `heart_custom.json` in the notebook cell.
+3. Open the [heart data collector](https://cherniydaniil4.github.io/mindreader-ai-cnn-pytorch-google-quickdraw/collect-heart.html), collect and download varied examples (500+ recommended), then upload one or more exported JSON files in the notebook cell.
 4. The notebook downloads the 14 QuickDraw classes, trains from scratch with the collected heart sketches, reports overall and balanced held-out test accuracy, plots accuracy/loss, exports `mindreader.pth` and `mindreader.onnx`, and downloads them.
 5. Put `mindreader.onnx` at `public/models/mindreader.onnx` before publishing. Put `mindreader.pth` somewhere appropriate for your own checkpoints; it is excluded from Git by default.
 

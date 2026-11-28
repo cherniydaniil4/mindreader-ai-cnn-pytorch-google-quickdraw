@@ -63,7 +63,8 @@ def load_heart_samples(path):
     if len(images) < 20:
         raise ValueError(f"Only {len(images)} heart drawings found; collect at least 20 to make a test split (500+ recommended).")
     print(f"Using {len(images)} collected heart drawings")
-    return np.clip(images, 0, 255).astype(np.uint8)
+    # QuickDraw .npy rows are flat (784 pixels); match that shape before class splits.
+    return np.clip(images, 0, 255).astype(np.uint8).reshape(len(images), 28 * 28)
 
 
 def get_data(data_dir, heart_data, per_class, seed):

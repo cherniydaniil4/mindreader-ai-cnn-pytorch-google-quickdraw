@@ -108,6 +108,19 @@ def get_data(data_dir, heart_data, per_class, seed):
     return result, len(heart_images)
 
 
+def export_onnx(model, path):
+    try:
+        torch.onnx.export(
+            model, torch.zeros(1, 1, 28, 28), path,
+            input_names=['image'], output_names=['logits'],
+            dynamic_axes={'image': {0: 'batch'}, 'logits': {0: 'batch'}}, opset_version=17,
+        )
+    except ModuleNotFoundError as exc:
+        if exc.name == 'onnxscript':
+            raise RuntimeError("ONNX export needs onnxscript; run `pip install onnxscript`, then rerun with --export-only.") from exc
+        raise
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--data-dir', default='data/quickdraw')
@@ -117,7 +130,24 @@ def main():
     parser.add_argument('--epochs', type=int, default=12)
     parser.add_argument('--batch-size', type=int, default=512)
     parser.add_argument('--seed', type=int, default=42)
+    parser.add_argument('--export-only', action='store_true', help='Export ONNX from the saved .pth without retraining')
     args = parser.parse_args()
+
+    output_dir = Path(args.output_dir)
+    if args.export_only:
+        checkpoint_path = output_dir / 'mindreader.pth'
+        if not checkpoint_path.exists():
+            raise FileNotFoundError(f"Saved checkpoint not found: {checkpoint_path}")
+        checkpoint = torch.load(checkpoint_path, map_location='cpu', weights_only=False)
+        model = MindReaderCNN(len(CLASSES))
+        model.load_state_dict(checkpoint['state_dict'])
+        model.eval()
+        metrics = checkpoint.get('metrics', {})
+        if metrics:
+            (output_dir / 'metrics.json').write_text(json.dumps(metrics, indent=2))
+        export_onnx(model, output_dir / 'mindreader.onnx')
+        print(f"Exported ONNX from saved checkpoint in {output_dir}; no retraining was run.")
+        return
 
     torch.manual_seed(args.seed)
     np.random.seed(args.seed)
@@ -205,7 +235,6 @@ def main():
     for name, accuracy in per_class_accuracy.items():
         print(f"  {name}: {accuracy:.4f}" if accuracy is not None else f"  {name}: no test samples")
 
-    output_dir = Path(args.output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
     metrics = {
         'classes': CLASSES, 'quickdraw_classes': QUICKDRAW_CLASSES,
@@ -216,12 +245,8 @@ def main():
     }
     model = model.cpu().eval()
     torch.save({'state_dict': model.state_dict(), 'classes': CLASSES, 'metrics': metrics}, output_dir / 'mindreader.pth')
-    torch.onnx.export(
-        model, torch.zeros(1, 1, 28, 28), output_dir / 'mindreader.onnx',
-        input_names=['image'], output_names=['logits'],
-        dynamic_axes={'image': {0: 'batch'}, 'logits': {0: 'batch'}}, opset_version=17,
-    )
     (output_dir / 'metrics.json').write_text(json.dumps(metrics, indent=2))
+    export_onnx(model, output_dir / 'mindreader.onnx')
     print(f"Saved .pth, .onnx and metrics.json in {output_dir}")
 
 

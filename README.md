@@ -16,10 +16,10 @@ Heart examples are stored locally by the collector and are never uploaded automa
 
 ## Local training
 ```bash
-python -m pip install torch numpy onnx
+python -m pip install torch numpy onnx onnxscript
 python train.py --per-class 15000 --epochs 12
 ```
-For Colab, the notebook uses a larger balanced subset, configurable in its first training cell. The data is downloaded from the [Google QuickDraw dataset](https://github.com/googlecreativelab/quickdraw-dataset).
+If training metrics appear but ONNX export fails, install `onnxscript` and run `python train.py --export-only --output-dir public/models` to export the saved checkpoint without retraining. For Colab, the notebook uses a larger balanced subset, configurable in its first training cell. The data is downloaded from the [Google QuickDraw dataset](https://github.com/googlecreativelab/quickdraw-dataset).
 
 ## Run the site locally
 Serve the project root with any static file server, for example `python -m http.server 8000`, then open `http://localhost:8000`.

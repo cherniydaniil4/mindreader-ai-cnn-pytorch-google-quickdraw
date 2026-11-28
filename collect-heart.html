@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b10"><title>Сбор рисунков сердца · MindReader AI</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="src/style.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar topbar"><div class="container-xl"><a class="brand" href="./"><span class="brand-mark">✳</span> mindreader<span class="brand-ai">AI</span></a><div class="nav-note">Сбор данных · локально</div></div></nav>
+  <main class="container py-5" style="max-width:760px">
+    <header class="hero text-center pt-2"><div class="eyebrow"><span>♥</span> ПОМОГИ ОБУЧИТЬ МОДЕЛЬ</div><h1>Нарисуй <span class="gradient-text">сердце</span></h1><p>В QuickDraw нет этого класса. Соберём примеры, чтобы MindReader мог распознавать сердца.</p></header>
+    <section class="panel p-3 p-md-4">
+      <div class="d-flex justify-content-between align-items-center gap-3 mb-3"><span class="panel-title">Примеров на этом устройстве</span><strong id="count" class="gradient-text fs-4">0</strong></div>
+      <div class="canvas-wrap rounded-3" style="height:min(60vh,420px);border:1px solid var(--line)"><canvas id="drawCanvas" aria-label="Нарисуй сердце"></canvas><div id="canvasHint" class="canvas-hint"><span>♥</span><b>Нарисуй любой вариант сердца</b><small>Можно рисовать мышью, пальцем или стилусом</small></div></div>
+      <div class="d-flex flex-wrap gap-2 justify-content-between mt-3"><div class="d-flex gap-2"><button id="undoBtn" class="btn btn-outline-light btn-sm">Отменить штрих</button><button id="clearBtn" class="btn btn-outline-light btn-sm">Очистить</button></div><button id="saveBtn" class="btn btn-accent">Сохранить пример</button></div>
+      <div class="d-flex flex-wrap gap-2 mt-3"><button id="downloadBtn" class="btn btn-accent" disabled>Скачать набор JSON</button><button id="resetBtn" class="btn btn-outline-light btn-sm">Удалить собранные примеры</button></div>
+      <p id="notice" class="small mt-3 mb-0" style="color:var(--muted)">Рисунки сохраняются только в этом браузере. Ничего не загружается автоматически. Для полезного набора желательно собрать хотя бы 500 разных сердец с нескольких устройств.</p>
+    </section>
+  </main>
+  <script src="src/heart-collector.js"></script>
+</body></html>
